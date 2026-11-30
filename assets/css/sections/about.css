@@ -11,3 +11,11 @@
 .about-item-title{line-height:var(--lh-title-ko);letter-spacing:var(--ls-title-ko)}
 .about-meta dt{font-size:.875rem}
 .sequence__slot{transform:translate(-50%,-50%)}
+
+.sequence__type { width:100%; transform:translateY(-50%); }
+@media (prefers-reduced-motion:no-preference) {
+  .motto { display:flex; overflow:hidden; }
+  .motto > span { flex:none; white-space:nowrap; padding-inline-end:1.25em; animation:motto-flow 18s linear infinite; }
+  @keyframes motto-flow { to { transform:translateX(-100%); } }
+}
+@media (prefers-reduced-motion:reduce) { .motto [aria-hidden] { display:none; } }

@@ -1,6 +1,6 @@
 import {follow} from './motion.js';
 export function sequence(reduce){
- const hero=document.querySelector('#hero'),origin=hero.querySelector('.hero__origin'),stats=origin.firstElementChild,section=document.querySelector('.sequence'),pin=section.firstElementChild,type=pin.querySelector('.sequence__type'),slots=[...pin.querySelectorAll('.sequence__slot,.sequence__card')];
+ const hero=document.querySelector('#hero'),origin=hero.querySelector('.hero__origin'),stats=origin.firstElementChild,section=document.querySelector('.sequence'),pin=section.firstElementChild,slots=[...pin.querySelectorAll('.sequence__slot,.sequence__card')];
  const greetings=[...hero.querySelectorAll('.intro-line')],fine=matchMedia('(hover:hover) and (pointer:fine)');
  let active=true,frame=0,rx=0,ry=0;
  const clamp=n=>Math.max(0,Math.min(1,n));
@@ -25,7 +25,6 @@ export function sequence(reduce){
    stats.style.transform='translate('+dx+'px,'+dy+'px) scale('+(1+(widths[i]/source.width*k-1)*ease)+') perspective(900px) rotateX('+(tiltX*(1-ease))+'deg) rotateY('+(rot*ease+tiltY*(1-ease))+'deg)';
    stats.style.opacity=1-ease+opacity*ease;
   });
-  type.style.transform='translate('+(-phase*box.width*.65)+'px,-50%)';
   const settling=travel!==target || tiltX!==rx || tiltY!==ry;
   previousTime=settling ? now : 0;
   if(settling)queue();

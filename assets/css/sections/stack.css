@@ -53,32 +53,17 @@
   background: radial-gradient(closest-side, #b383ed80, #7b38af36 47%, transparent);
 }
 .skills__star { position: relative; width: 100%; transform: rotate(45deg); }
-@keyframes skills-opening { from { transform: translateX(-12vw); opacity: .2; } }
-@keyframes skills-closing { from { transform: translateX(12vw); opacity: .2; } }
-@keyframes skills-star {
-  from { transform: scale(.8) rotate(0deg); }
-  to { transform: scale(1) rotate(45deg); }
-}
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: --skills-journey) and (animation-range: contain) {
-    .skills__opening, .skills__closing, .skills__star {
-      animation: skills-opening 1s linear both;
-      animation-timeline: --skills-journey;
-      animation-range: contain;
-    }
-    .skills__closing { animation-name: skills-closing; }
-    .skills__star { animation-name: skills-star; }
-  }
-  .skills__journey--fallback .skills__opening {
+  .skills__journey--animated .skills__opening {
     transform: translateX(calc((var(--skills-progress) - 1) * 12vw));
   }
-  .skills__journey--fallback .skills__closing {
+  .skills__journey--animated .skills__closing {
     transform: translateX(calc((1 - var(--skills-progress)) * 12vw));
   }
-  .skills__journey--fallback :is(.skills__opening, .skills__closing) {
+  .skills__journey--animated :is(.skills__opening, .skills__closing) {
     opacity: calc(.2 + .8 * var(--skills-progress));
   }
-  .skills__journey--fallback .skills__star {
+  .skills__journey--animated .skills__star {
     transform: scale(calc(.8 + .2 * var(--skills-progress))) rotate(calc(45deg * var(--skills-progress)));
   }
 }
