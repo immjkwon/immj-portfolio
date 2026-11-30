@@ -60,10 +60,16 @@
 .hero--offscreen .intro-line__phrase,
 .hero--offscreen .scroll-arrow { animation-play-state: paused; }
 
+@media (max-width:1024px) {
+  .hero-inner { padding-bottom:calc(var(--s4) + 1.5rem); }
+  .hero .intro-wrap { margin-bottom:-.875rem; }
+}
+
 /* Bring the copy and greeting closer together within the hero. */
 .hero .traits { position:relative; top:.375rem; }
-.hero .intro-wrap, .hero .scroll-down { position:relative; top:-.5rem; }
+.hero .intro-wrap, .hero .scroll-down { position:relative; top:-.75rem; }
 @media (min-width:1025px) {
-  .hero .traits { top:1rem; }
+  .hero .traits { top:1rem; margin-block-end:1.5rem; }
+  .hero-inner { padding-bottom:calc(var(--s4) + 2rem); }
   .hero .intro-wrap, .hero .scroll-down { top:-1rem; }
 }
