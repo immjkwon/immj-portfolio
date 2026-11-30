@@ -62,13 +62,19 @@ export function sequence(reduce){
  }
  const greetingBox = hero.querySelector('.intro-wrap');
  const headline = hero.querySelector('#traits');
+ const mobileHero = matchMedia('(max-width:767px)');
+ const header = document.querySelector('.site-header');
  const ending = document.createRange();
  ending.selectNodeContents(headline.querySelector('.trait:last-child strong'));
 
  function sizeGreetings() {
   const lines = ending.getClientRects();
   if (!lines.length) return;
-  const width = lines[lines.length - 1].right - headline.getBoundingClientRect().left;
+  const bounds = headline.getBoundingClientRect();
+  const width = mobileHero.matches ? bounds.width : lines[lines.length - 1].right - bounds.left;
+  if (separateHeading.matches) {
+   hero.style.setProperty('--hero-header-bottom', header.getBoundingClientRect().bottom + 'px');
+  }
   greetingBox.style.setProperty('--greeting-width', width + 'px');
   for (const row of greetings) {
    const phrase = row.firstElementChild;
@@ -87,6 +93,7 @@ export function sequence(reduce){
  if ('ResizeObserver' in window) {
   const observer = new ResizeObserver(sizeGreetings);
   observer.observe(headline);
+  observer.observe(header);
   for (const row of greetings) observer.observe(row.firstElementChild);
  } else window.addEventListener('resize', sizeGreetings);
  document.fonts.ready.then(sizeGreetings);

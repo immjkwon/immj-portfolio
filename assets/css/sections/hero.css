@@ -1,6 +1,6 @@
 .hero{position:relative;z-index:2}.hero-inner{max-width:110rem;margin:auto;padding:calc(var(--nav) + var(--s4) + 50px) var(--gutter) var(--s4);min-height:var(--stage);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);align-content:space-between;gap:var(--s3) 5vw}.hero-meta{grid-column:1/-1;margin:0;padding-inline-start:clamp(1px,.12vw,2px)}.traits{grid-column:1;grid-row:2/4;align-self:start;font-size:clamp(2.25rem,4.41vw,5.4rem);font-weight:450;line-height:1.16}.trait{display:block}.trait:last-child{color:var(--lavender)}.trait strong{font-weight:600}.intro-wrap{grid-column:1;grid-row:4;overflow:hidden;width:var(--greeting-width,100%);max-width:100%;min-width:0;mask-image:none}.intro-line{width:max-content;display:flex;gap:.8em;color:var(--silver);font-size:var(--body)}.intro-line .fill{color:white;font-weight:680}.scroll-down{grid-column:1;justify-self:start;align-self:end}
 .hero__origin{align-self:center;grid-column:2;grid-row:2/6}.hero-stats,.sequence__card{width:100%;border-radius:var(--round);border:1px solid #cda8ed66;background:radial-gradient(ellipse at 74% 20%,#80589c,transparent 43%),radial-gradient(ellipse at 25% 75%,#602171,transparent 48%),#27143b;color:white;box-shadow:var(--shadow)}.hero-stats{position:relative;padding:clamp(1.2rem,2.4vw,3rem);display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--s2);min-height:min(42vh,25rem);align-content:center;transform-origin:center;isolation:isolate}.hero-stat-num{display:block;white-space:nowrap;font-size:clamp(1.55rem,3.1vw,4rem);font-weight:660;line-height:1.1}.hero-stat-label{font-size:var(--body)}.hero-stats:before{content:"";position:absolute;z-index:-1;inset:4%;border-radius:inherit;background:radial-gradient(ellipse at 68% 34%,#e6c3fa38,transparent 44%);animation:drift 22s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-5%,6%)}}
-@media(max-width:1024px){.hero-inner{min-height:calc(var(--stage) + 50px);display:flex;flex-direction:column;align-items:start;justify-content:center;gap:var(--s3)}.hero__origin{align-self:start;width:min(100%,35rem)}.hero-stats{min-height:0}.hero .traits{order:1}.hero .intro-wrap{order:2}.hero__origin{order:3}.scroll-down{order:4;align-self:start}}
+@media(max-width:1024px){.hero-inner{min-height:0;display:flex;flex-direction:column;align-items:start;justify-content:flex-start;gap:0}.hero__origin{align-self:start;width:min(100%,35rem)}.hero-stats{min-height:0}.hero .traits{order:1}.hero .intro-wrap{order:2}.hero__origin{order:3}.scroll-down{order:4;align-self:start}}
 .traits .trait{animation:enter var(--long) var(--out) both}.trait:nth-child(2){animation-delay:80ms}
 
 .hero__meter{display:flex;gap:4px;grid-column:1/-1}
@@ -32,9 +32,7 @@
 .trait__role { white-space: nowrap; }
 #traits .trait:last-child strong { font-weight: 500; }
 #traits .trait:last-child { font-size: .4375em; font-weight: 350; letter-spacing: 0; line-height: 1.25; margin-top: .22em; }
-@media (max-width: 480px) {
-  #traits { font-size: clamp(1.625rem, 7vw, 2.125rem); }
-}
+
 
 .intro-line { gap: 0; font-size: calc(var(--body) * 1.075); line-height: 1.6; }
 .intro-line__phrase {
@@ -60,18 +58,30 @@
 .hero--offscreen .intro-line,
 .hero--offscreen .scroll-arrow { animation-play-state: paused; }
 
+/* Stack from the fixed header down; margins belong to the item they precede. */
 @media (max-width:1024px) {
-  .hero-inner { padding-bottom:calc(var(--s4) + 1.5rem); }
-  .hero .intro-wrap { margin-bottom:-.875rem; }
+  .hero-inner {
+    padding-inline:calc(var(--gutter) - var(--s1));
+    padding-block:calc(var(--hero-header-bottom, var(--nav)) - var(--s1) + clamp(24px, 6.5vw, 32px)) clamp(32px, 5vw, 40px);
+  }
+  .hero-meta { padding-inline:0; font-size:14px; font-weight:600; line-height:1.5; }
+  .hero .traits { width:100%; margin-top:24px; }
+  #traits .trait:last-child { margin-top:16px; font-size:clamp(16px, 2vw, 20px); line-height:1.55; font-weight:400; }
+  .hero .intro-wrap { margin-top:24px; }
+  .hero__origin { margin-top:32px; }
+  .hero .scroll-down { margin-top:24px; }
 }
-
-/* Bring the copy and greeting closer together within the hero. */
-.hero .traits { position:relative; top:.375rem; }
-.hero .intro-wrap, .hero .scroll-down { position:relative; top:-.75rem; }
+@media (max-width:767px) {
+  #traits { font-size:clamp(26px, 7vw, 32px); line-height:1.25; }
+  #traits .trait:last-child { font-size:16px; }
+  .intro-line { font-size:clamp(14px, 4vw, 16px); line-height:1.65; }
+  .hero__origin { width:100%; max-width:320px; min-width:0; }
+  .hero-stats { padding:clamp(20px, 5.5vw, 24px); }
+}
 @media (min-width:1025px) {
-  .hero .traits { top:1rem; margin-block-end:1.5rem; }
+  .hero .traits { position:relative; top:1rem; margin-block-end:1.5rem; }
   .hero-inner { padding-bottom:calc(var(--s4) + 2rem); }
-  .hero .intro-wrap, .hero .scroll-down { top:-1rem; }
+  .hero .intro-wrap, .hero .scroll-down { position:relative; top:-1rem; }
 }
 
 .hero__count { display:inline-block; text-align:right; font-variant-numeric:tabular-nums; }
