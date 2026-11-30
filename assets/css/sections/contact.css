@@ -33,7 +33,12 @@
   to {transform: translateY(-.55rem) rotate(-23deg)}
 }
 @media (min-width:1025px) {
-  .contact__stage { justify-self: end; left: calc(var(--gutter) + max(0px, (100vw - 110rem) / 2) - 1.25rem); }
+  /* The right transparent inset is 67px in the 1080px source. */
+  .contact__stage {
+    justify-self: end;
+    right: calc(clamp(100px, 8.3vw, 140px) - var(--gutter) - max(0px, (100vw - 110rem) / 2) - min(2.8vw, 2.73rem));
+    top: clamp(-2.5rem, -2vw, -1.25rem);
+  }
 }
 @media (max-width:767px) {
   .contact__stage { width: min(80vw, 26rem); margin: var(--s4) auto 0; }
@@ -41,6 +46,27 @@
 @media (prefers-reduced-motion:reduce) {
   .contact__tilt { transform: none; }
   .contact__planet { animation: none; }
+}
+
+/* Contact copy and actions share one vertical rhythm. */
+.appeal-inner { align-content: center; row-gap: 0; }
+.appeal-inner .appeal-lead { margin-block: 1rem 1.75rem; }
+.contact__subtitle { color: var(--lavender); font-size: .875rem; font-weight: 600; letter-spacing: .05em; }
+.contact__body { font-size: clamp(1.125rem, 1.36vw, 1.25rem); font-weight: 400; line-height: 1.7; letter-spacing: var(--ls-title-ko); color: var(--white); }
+.contact__subtitle + .contact__body, .contact__body + .contact__body { margin-block-start: clamp(1rem, 1.25vw, 1.25rem); }
+.contact__actions { margin-block-start: clamp(2rem, 2.5vw, 2.5rem); }
+.contact__actions :is(a,button) { display: inline-flex; align-items: center; justify-content: center; height: 44px; }
+.contact__actions :focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+@media (min-width:1025px) { .contact__body span { display: block; } }
+@media (min-width:768px) and (max-width:1024px) {
+  .contact__body { font-size: clamp(1.0625rem, 1.8vw, 1.125rem); }
+  .contact__stage { top: -1rem; }
+  .page_main .contact__actions a { padding-inline: .75rem; }
+}
+@media (max-width:767px) {
+  .contact__body { font-size: 1rem; }
+  .appeal-inner .imessage { margin-top: 0; }
+  .page_main .contact__actions a { padding-inline: .75rem; }
 }
 
 #career { scroll-margin-top: calc(var(--nav) + var(--s2)); }
