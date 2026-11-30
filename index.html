@@ -185,7 +185,7 @@
 
 		<div class="about-divider about-divider--top" aria-hidden="true"></div>
 
-		<div class="about-grid">
+		<div class="about-grid" id="career">
 			<p class="about-side">
 			저는 최근에<br>
 			이런 업무를 했어요.
@@ -1171,17 +1171,40 @@
 	============================================================ -->
 	<footer class="site-footer" id="contact" data-theme="light">
 		<div class="footer-inner">
-		<div class="footer-top">
-			<span class="footer-status">
-			<span class="footer-status-dot" aria-hidden="true"></span>
-			CURRENTLY AVAILABLE FOR NEW PROJECTS
-			</span>
-			<a class="footer-email" aria-label="이메일 주소" href="mailto:ahreum0zu@naver.com">ahreum0zu@naver.com</a>
+		<div class="footer__top">
+			<div class="footer__brand">
+				<svg class="footer__planet" viewBox="0 0 48 40" width="48" height="40" aria-hidden="true" focusable="false">
+					<g transform="rotate(-24 24 20)">
+						<ellipse cx="24" cy="20" rx="22" ry="6" fill="none" stroke="currentColor" stroke-width="2"/>
+						<circle cx="24" cy="20" r="12" fill="currentColor"/>
+						<path d="M2 20a22 6 0 0 0 44 0" fill="none" stroke="var(--paper)" stroke-width="4"/>
+						<path d="M2 20a22 6 0 0 0 44 0" fill="none" stroke="currentColor" stroke-width="2"/>
+					</g>
+				</svg>
+				<p class="footer__wordmark">KWONMINJI</p>
+				<p class="footer__intro">복잡한 정보를 구조화하고,<br>설계부터 구현까지 연결합니다.</p>
+			</div>
+			<nav class="footer__links" aria-label="푸터 바로가기">
+				<div><h2>PROFILE</h2><ul>
+					<li><a href="#about">About</a></li>
+					<li><a href="#career">Career</a></li>
+					<li><a href="#skillsStage">Capabilities</a></li>
+				</ul></div>
+				<div><h2>WORK</h2><ul>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#workflow">AI Workflow</a></li>
+					<li><a href="#ogq-story">OGQ Case</a></li>
+				</ul></div>
+				<div><h2>CONTACT</h2><ul>
+					<li><a href="#appeal">Contact</a></li>
+					<li><a href="mailto:ahreum0zu@naver.com">Email</a></li>
+					<li><a href="https://github.com/immjkwon">GitHub</a></li>
+				</ul></div>
+			</nav>
 		</div>
-		<p class="footer-name">KWONMINJI</p>
-		<div class="footer-bottom">
-			<p class="footer-copy">© 2026 KWONMINJI · All rights reserved</p>
-			<p class="footer-meta">Built with HTML · CSS · JavaScript · AI Workflow</p>
+		<div class="footer__meta">
+			<p>© 2026 KWON MINJI. All rights reserved.</p>
+			<p>Built with HTML · CSS · JavaScript · AI Workflow</p>
 		</div>
 		</div>
 	</footer>
