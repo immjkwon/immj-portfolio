@@ -80,7 +80,7 @@
     aspect-ratio:5/4; min-height:240px; position:relative;
   }
   .hero-stats { position:absolute; inset:0; height:100%; aspect-ratio:auto; padding:24px; row-gap:24px; }
-  .is-cinematic .hero-stats { height:var(--moving-card-height,100%); }
+
 }
 @media (min-width:1025px) {
   .hero .traits { position:relative; top:1rem; margin-block-end:1.5rem; }
@@ -93,4 +93,16 @@
 @supports (font-size: 1cqi) {
   .hero__origin { container-type: inline-size; }
   .hero-stat-num { font-size: min(clamp(1.55rem, 3.1vw, 4rem), 12cqi); }
+}
+
+@media (min-width:768px) and (max-width:1024px) {
+  .is-cinematic .hero__origin { position:relative; aspect-ratio:4/5; }
+}
+@media (max-width:1024px) {
+  .is-cinematic .hero-stats {
+    position:absolute;
+    inset:0 auto auto 0;
+    width:var(--moving-card-width,100%);
+    height:var(--moving-card-height,100%);
+  }
 }

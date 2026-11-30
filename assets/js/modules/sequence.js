@@ -13,11 +13,11 @@ export function sequence(reduce){
   frame=0;if(!active||reduce.matches||shortScreen.matches){previousTime=0;travel=null;return}
   const rect=section.getBoundingClientRect(),box=pin.getBoundingClientRect(),source=origin.getBoundingClientRect();
   const mobileLayout=separateHeading.matches;
-  const slotCenter=mobileLayout ? slots[0].getBoundingClientRect().top + slots[0].offsetHeight / 2 : box.top + box.height / 2;
+  const destination=mobileLayout ? slots[0].getBoundingClientRect() : null;
   const headingBottom=mobileLayout ? heading.getBoundingClientRect().bottom : 0;
   const widths=slots.map(slot=>slot.offsetWidth);
   const elapsed=previousTime ? now-previousTime : 16;
-  const entryDistance=mobileHero.matches && rect.top>0 ? Math.min(box.height,rect.top+window.scrollY) : box.height;
+  const entryDistance=mobileLayout && rect.top>0 ? Math.min(box.height,rect.top+window.scrollY) : box.height;
   const target=1-rect.top/Math.max(1,entryDistance);
   travel=follow(travel,target,elapsed,.0001);
   tiltX=follow(tiltX,rx,elapsed,.005);
@@ -33,18 +33,24 @@ export function sequence(reduce){
    const a=i*2*Math.PI/slots.length-angle,z=Math.cos(a),k=.7+.3*z,x=Math.min(box.width*.34,(box.width-widths[i]*.68)/2)*Math.sin(a),rot=-Math.sin(a)*70;
    const opacity=clamp((z+.65)*1.8);
    if(i){slot.style.transform='translate(-50%,-50%) translateX('+x+'px) scale('+k+') perspective(900px) rotateY('+rot+'deg)';slot.style.opacity=opacity;slot.style.zIndex=Math.round(10+7*z);return}
-   const targetHeight=mobileHero.matches ? slots[0].offsetHeight*source.width/widths[0] : source.height;
-   const cardHeight=source.height+(targetHeight-source.height)*ease;
-   if (mobileHero.matches) stats.style.setProperty('--moving-card-height',cardHeight+'px');
-   const cardCenterY=mobileLayout ? slotCenter-(slots[1].offsetHeight-targetHeight*widths[0]/source.width)*k/2 : slotCenter;
-   const dx=(box.left+box.width*.5+x-source.left-source.width*.5)*ease,dy=(cardCenterY-source.top-source.height*.5)*ease-(cardHeight-source.height)/2;
-   if (mobileLayout) {
-    // Reveal the heading once the incoming hero card clears its text.
-    const scale=1+(widths[i]/source.width*k-1)*ease;
-    const top=source.top+dy+cardHeight*(1-scale)/2;
+   let dx,dy,scale;
+   if (destination) {
+    // Interpolate the two border boxes; reserve scale for the carousel's depth.
+    const width=source.width+(destination.width-source.width)*ease;
+    const height=source.height+(destination.height-source.height)*ease;
+    dx=(destination.left-source.left+x)*ease;
+    dy=(destination.top-source.top)*ease;
+    scale=1+(k-1)*ease;
+    stats.style.setProperty('--moving-card-width',width+'px');
+    stats.style.setProperty('--moving-card-height',height+'px');
+    const top=source.top+dy+height*(1-scale)/2;
     heading.style.setProperty('--heading-opacity',clamp((top-headingBottom)/16));
+   } else {
+    dx=(box.left+box.width*.5+x-source.left-source.width*.5)*ease;
+    dy=(box.top+box.height*.5-source.top-source.height*.5)*ease;
+    scale=1+(widths[i]/source.width*k-1)*ease;
    }
-   stats.style.transform='translate('+dx+'px,'+dy+'px) scale('+(1+(widths[i]/source.width*k-1)*ease)+') perspective(900px) rotateX('+(tiltX*(1-ease))+'deg) rotateY('+(rot*ease+tiltY*(1-ease))+'deg)';
+   stats.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+') perspective(900px) rotateX('+(tiltX*(1-ease))+'deg) rotateY('+(rot*ease+tiltY*(1-ease))+'deg)';
    const heroOpacity=1-ease+clamp((z-.55)/.45)*ease;
    stats.style.opacity=heroOpacity;
    stats.style.pointerEvents=heroOpacity===0 ? "none" : "";
@@ -54,6 +60,11 @@ export function sequence(reduce){
   if(settling)queue();
  }
  function queue(){if(active&&!frame)frame=requestAnimationFrame(paint)}
+ if ('ResizeObserver' in window) {
+  const geometry=new ResizeObserver(queue);
+  geometry.observe(origin);
+  geometry.observe(slots[0]);
+ }
  function configure(){travel=null;previousTime=0;tiltX=tiltY=rx=ry=0;document.body.classList.toggle('is-cinematic',!reduce.matches&&!shortScreen.matches);if(reduce.matches||shortScreen.matches){stats.style.transform='';stats.style.opacity='';stats.style.pointerEvents=''}queue()}
  if('IntersectionObserver'in window){const seen=new Set();const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.target===hero)hero.classList.toggle('hero--offscreen',!e.isIntersecting);if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)}active=seen.size>0;if(!active){travel=null;previousTime=0}queue()},{rootMargin:'120px'});io.observe(hero);io.observe(section)}
  origin.addEventListener('pointermove',e=>{if(!fine.matches||reduce.matches)return;const b=origin.getBoundingClientRect();ry=6*(2*(e.clientX-b.left)/b.width-1);rx=-6*(2*(e.clientY-b.top)/b.height-1);queue()},{passive:true});
