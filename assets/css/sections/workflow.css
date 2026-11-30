@@ -246,13 +246,42 @@
 .ogq h6 { font-size: var(--h3); }
 .ogq__discover { width: 62%; background: #ece3f7; }
 .ogq__split { grid-template-columns: 1.2fr 1fr; }
-.ogq__split > div:first-child { grid-column: 2; }
+.ogq__split > div:first-child:not(.ogq__evidence) { grid-column: 2; }
 .ogq__split .ogq__evidence { grid-column: 1; grid-row: 1; }
 .ogq__evidence { display: grid; gap: .6rem; min-width: 0; }
 .ogq__evidence .workflow__zoom img { max-height: 18rem; }
 .ogq__launch { background: #eee7f8; }
-.ogq__launch .workflow__proof-link { margin-top: .8rem; }
-.ogq__evidence > img { width: 7rem; justify-self: center; }
+.ogq__launch > .ogq__evidence { grid-column: 1; }
+.ogq__launch .workflow__proof-link { justify-self: center; }
+.ogq__market-preview {
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  gap: 4px;
+}
+/* Allow for the transparent edges around the 277 × 240 animation. */
+.ogq__market-preview img { width: 150px; height: auto; margin-bottom: -4px; }
+.ogq__market-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .6rem 1.2rem;
+  border-radius: var(--pill);
+  background: var(--violet);
+  color: var(--white);
+  font-weight: 600;
+  transition: background-color var(--short) var(--out);
+}
+@media (hover:hover) {
+  .ogq__market-link:hover { background: var(--deep); }
+}
+@media (max-width:767px) {
+  .ogq__market-preview { margin-inline: auto; }
+  .ogq__market-preview img { width: 124px; }
+}
 .ogq__link { display: block; width: 100%; height: clamp(2.3rem,4vw,4rem); overflow: visible; pointer-events: none; }
 .ogq__link path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ogq__ink { stroke: white; stroke-width: 8; stroke-dasharray: 1; }
