@@ -7,6 +7,29 @@ export function counters(reduce) {
       observer.unobserve(target);
       const from = Number(target.dataset.from);
       const to = Number(target.dataset.to);
+      if (target.hasAttribute('data-countdown')) {
+        const interval = 720 / (from - to);
+        let current = from;
+        let timer;
+        function tick() {
+          if (reduce.matches) current = to;
+          target.textContent = current + target.dataset.suffix;
+          if (current > to) {
+            current--;
+            timer = setTimeout(tick, interval);
+          } else {
+            reduce.removeEventListener('change', finishOnReduce);
+          }
+        }
+        function finishOnReduce() {
+          if (!reduce.matches) return;
+          clearTimeout(timer);
+          tick();
+        }
+        reduce.addEventListener('change', finishOnReduce);
+        tick();
+        continue;
+      }
       const hero = target.classList.contains('hero__count');
       const duration = hero ? 1400 : 720;
       const start = performance.now();
