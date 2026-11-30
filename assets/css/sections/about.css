@@ -8,14 +8,30 @@
   display:flex; flex-direction:column; justify-content:flex-start; gap:.65rem;
   padding:clamp(1.1rem,2.5vw,2.25rem); color:#fff;
   background:
-    radial-gradient(ellipse 92% 29% at 71% 52%,var(--card-glow),transparent 92%),
-    linear-gradient(170deg,#10101c,var(--card-base) 49%,#100d17 93%);
+    linear-gradient(to bottom,#080d194d 0%,#080d1966 30%,#080d1970 40%,#09101b99 68%,#080c17eb 100%),
+    var(--card-landscape);
 }
-.sequence__card--violet { --card-base:#2c1b45; --card-glow:#604380; }
-.sequence__card--cobalt { --card-base:#192643; --card-glow:#35578a; }
-.sequence__card--teal { --card-base:#15352f; --card-glow:#2c6659; }
-.sequence__card--amber { --card-base:#3e2d1a; --card-glow:#765330; }
-.sequence__card--plum { --card-base:#3e2035; --card-glow:#7e4168; }
+.sequence__card--sky {
+  --card-landscape:radial-gradient(ellipse 95% 17% at 80% 43%,#97bcc6aa,transparent 78%),
+    linear-gradient(178deg,#173252,#446e98 32%,#7289a0 47%,#47516c 65%,#212e4c);
+}
+.sequence__card--sea {
+  --card-landscape:radial-gradient(ellipse 100% 15% at 24% 37%,#4cb7ba99,transparent 75%),
+    linear-gradient(162deg,#073650,#126f80 39%,#06485c 52%,#062638 75%,#071d33);
+}
+.sequence__card--mountain {
+  --card-landscape:linear-gradient(152deg,transparent 42%,#325343 42.4%,#193c32 65%,#142e29 90%),
+    linear-gradient(209deg,transparent 32%,#637a61 32.5%,#405c4f 69%),
+    linear-gradient(158deg,#364b4e,#889783 62%,#475f50);
+}
+.sequence__card--space {
+  --card-landscape:radial-gradient(ellipse 67% 24% at 70% 42%,#95579499,transparent 85%),
+    radial-gradient(ellipse at 35% 47%,#443d8a,#241e49 60%,#111027);
+}
+.sequence__card--city {
+  --card-landscape:radial-gradient(ellipse 85% 13% at 75% 47%,#d38a6277,transparent 85%),
+    linear-gradient(176deg,#313343,#625061 35%,#94614c 49%,#534049 61%,#282d3b 77%);
+}
 .sequence__meta {
   display:flex; align-items:baseline; justify-content:space-between; gap:.75rem;
   margin-bottom:auto;
