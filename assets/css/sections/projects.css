@@ -111,3 +111,8 @@
   .projects__navigation button {padding:0}
 }
 .projects-section {overflow-x:clip}
+
+.project-card--illybiz .project-thumb { object-position: 39% center; }
+.project-card--illybiz::after {
+  background: linear-gradient(0deg, #0c0813ef, #0c081398 38%, transparent 72%);
+}
