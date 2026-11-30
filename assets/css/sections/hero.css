@@ -73,3 +73,5 @@
   .hero-inner { padding-bottom:calc(var(--s4) + 2rem); }
   .hero .intro-wrap, .hero .scroll-down { top:-1rem; }
 }
+
+.hero__count { display:inline-block; text-align:right; font-variant-numeric:tabular-nums; }
