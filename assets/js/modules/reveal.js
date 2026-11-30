@@ -40,31 +40,7 @@ export function workflowCases() {
   }
   comparison.addEventListener('change', showSelected);
   showSelected();
-  const map = workflow.querySelector('.workflow__map');
-  const scenes = [...map.querySelectorAll('.workflow__scene')];
-  const paths = map.querySelectorAll('.workflow__journey-lines path');
-  function connectScenes() {
-    if (!matchMedia('(min-width:768px)').matches) return;
-    const origin = map.getBoundingClientRect();
-    const boxes = scenes.map(scene => scene.getBoundingClientRect());
-    paths.forEach((path, i) => {
-      const from = boxes[i], to = boxes[i + 1];
-      const y = to.top - origin.top + 46;
-      let d;
-      if (from.left < to.left) {
-        const x = from.right - origin.left;
-        d = `M ${x} ${from.top - origin.top + 46} h ${(to.left - from.right) / 2} V ${y} H ${to.left - origin.left - 3}`;
-      } else {
-        const gutter = (from.left + to.right) / 2 - origin.left;
-        d = `M ${from.left - origin.left} ${from.bottom - origin.top - 30} H ${gutter} V ${y} H ${to.right - origin.left + 3}`;
-      }
-      path.setAttribute('d', d);
-    });
-  }
-  if ('ResizeObserver' in window) {
-    const resize = new ResizeObserver(connectScenes);
-    [map, ...scenes].forEach(item => resize.observe(item));
-  } else connectScenes();
+  ogqTimeline(workflow.querySelector('#ogq-story'));
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -74,4 +50,92 @@ export function workflowCases() {
     }
   }, { threshold: .12 });
   workflow.querySelectorAll('[data-workflow-group]').forEach(item => observer.observe(item));
+}
+
+function ogqTimeline(story) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const chapters = [...story.querySelectorAll('.ogq__chapter')];
+  const links = [...story.querySelectorAll('.ogq__link')];
+  const pipeline = story.querySelector('.ogq__pipeline');
+  const steps = [...pipeline.children];
+  const clips = [...story.querySelectorAll('[data-motion]')];
+  const pause = story.querySelector('.ogq__pause');
+  const visibleClips = new Set();
+  let paused = false, visible = false, frame = 0;
+  let chapterOffsets = [], linkOffsets = [], pipeOffset = 0, pipeHeight = 0;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function measure() {
+    const origin = story.getBoundingClientRect().top;
+    chapterOffsets = chapters.map(el => el.getBoundingClientRect().top - origin);
+    const box = pipeline.getBoundingClientRect();
+    pipeOffset = box.top - origin;
+    pipeHeight = box.height;
+    linkOffsets = links.map((link, index) => {
+      const r = link.getBoundingClientRect(), h = r.height, w = r.width;
+      const mobile = matchMedia('(max-width:767px)').matches;
+      const start = mobile ? 14 : w * (index % 2 ? .77 : .29);
+      const end = mobile ? 14 : w * (index % 2 ? .29 : .77);
+      const mid = h / 2, bend = mobile ? 0 : Math.min(10, h / 5);
+      const dir = end > start ? 1 : -1;
+      const d = `M ${start} 0 V ${mid-bend} Q ${start} ${mid} ${start+dir*bend} ${mid} H ${end-dir*bend} Q ${end} ${mid} ${end} ${mid+bend} V ${h-5}`;
+      link.querySelector('.ogq__dots').setAttribute('d',d);
+      link.querySelector('.ogq__ink').setAttribute('d',d);
+      link.querySelector('.ogq__tip').setAttribute('d',`M ${end-4} ${h-10} l 4 5 4 -5`);
+      return {top:r.top-origin, height:h, ink:link.querySelector('.ogq__ink'), tip:link.querySelector('.ogq__tip')};
+    });
+    paint();
+  }
+  function paint() {
+    frame = 0;
+    const cursor = innerHeight * .66 - story.getBoundingClientRect().top;
+    const chapter = Math.max(0, chapterOffsets.filter(y=>y<=cursor).length-1);
+    chapters.forEach((el,i) => {
+      if (i===chapter) el.setAttribute('aria-current','step');
+      else el.removeAttribute('aria-current');
+    });
+    for (const line of linkOffsets) {
+      const progress = reduce.matches ? 1 : clamp((cursor-line.top)/Math.max(line.height,1));
+      line.ink.style.strokeDashoffset = String(1-progress);
+      line.tip.style.opacity = String(progress >= .98 ? 1 : 0);
+    }
+    const step = Math.min(steps.length-1, Math.floor(clamp((cursor-pipeOffset)/Math.max(pipeHeight,1))*steps.length));
+    steps.forEach((el,i)=>el.classList.toggle('is-current', !reduce.matches && i===step && chapter===2));
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(paint); }
+  function syncScroll() {
+    window.removeEventListener('scroll',queue);
+    if (visible) window.addEventListener('scroll',queue,{passive:true});
+    queue();
+  }
+  function syncClips() {
+    pause.hidden = reduce.matches;
+    pause.textContent = paused ? '모션 재생' : '모션 일시정지';
+    for (const clip of clips) {
+      const url = visibleClips.has(clip) && !paused && !reduce.matches ? clip.dataset.motion : clip.dataset.poster;
+      if (clip.getAttribute('src') !== url) clip.setAttribute('src',url);
+    }
+  }
+  clips.forEach(clip=>{clip.dataset.poster=clip.getAttribute('src')});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncScroll()}).observe(story);
+    const playback = new IntersectionObserver(entries=>{
+      for (const {target,isIntersecting} of entries) {
+        if (isIntersecting) visibleClips.add(target); else visibleClips.delete(target);
+      }
+      syncClips();
+    });
+    clips.forEach(clip=>playback.observe(clip));
+  } else {
+    clips.forEach(clip=>visibleClips.add(clip));
+    visible = true;
+    syncScroll();
+  }
+  pause.addEventListener('click',()=>{paused=!paused;syncClips()});
+  reduce.addEventListener('change',()=>{syncClips();queue()});
+  if ('ResizeObserver' in window) {
+    const size = new ResizeObserver(measure);
+    [story,pipeline,...chapters].forEach(el=>size.observe(el));
+  } else window.addEventListener('resize',measure);
+  syncClips();
+  measure();
 }
