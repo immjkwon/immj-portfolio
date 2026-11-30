@@ -1,4 +1,4 @@
-.skills-stage{padding-block:0 var(--section);overflow:clip}.skills-ribbon{margin:var(--s2) 0 var(--s8);background:var(--lavender);color:var(--ink);transform:rotate(-4deg);overflow:clip}.marquee__track{width:max-content;display:flex;font-size:clamp(2rem,6vw,7rem);font-weight:650;letter-spacing:-.05em;animation:ticker 36s linear infinite;animation-play-state:paused}.skills-ribbon.is-visible .marquee__track{animation-play-state:running}.skills-ribbon:focus-within .marquee__track{animation-play-state:paused}@keyframes ticker{to{transform:translateX(-50%)}}@media (hover:hover) and (pointer:fine) { .skills-ribbon:hover .marquee__track { animation-play-state: paused; } }
+.skills-stage{padding-block:0 var(--section);overflow:clip}.skills-ribbon{margin:var(--s2) 0 0;background:var(--lavender);color:var(--ink);transform:rotate(-4deg);overflow:clip}.marquee__track{width:max-content;display:flex;font-size:clamp(2rem,6vw,7rem);font-weight:650;letter-spacing:-.05em;animation:ticker 36s linear infinite;animation-play-state:paused}.skills-ribbon.is-visible .marquee__track{animation-play-state:running}.skills-ribbon:focus-within .marquee__track{animation-play-state:paused}@keyframes ticker{to{transform:translateX(-50%)}}@media (hover:hover) and (pointer:fine) { .skills-ribbon:hover .marquee__track { animation-play-state: paused; } }
 @media (prefers-reduced-motion:reduce) { .marquee__track { animation: none; } }
 .marquee__track > span { white-space: pre; flex: none; }
 .skills__journey {
@@ -77,9 +77,21 @@
 .skills-kicker{letter-spacing:0}
 .marquee__track{line-height:1.15;padding-block:.225em}
 .capabilities { max-width:110rem; margin:auto; padding-inline:var(--gutter); color:var(--white); }
+/* At the left text column, a -4deg ribbon descends ~7px per 100px from its center. */
+.skills-stage {
+  --intro-gap: clamp(3.5rem, 4.5vw, 4.5rem);
+  --ribbon-drop: min(calc(3.5vw - .07 * var(--gutter)), calc(3.85rem - .07 * var(--gutter)));
+}
+.skills-stage .capabilities { padding-top: calc(var(--intro-gap) + var(--ribbon-drop)); }
+@media (max-width:1024px) {
+  .skills-stage { --intro-gap: clamp(2.5rem, 5vw, 3.5rem); }
+}
+@media (max-width:767px) {
+  .skills-stage { --intro-gap: clamp(2rem, 5.5vw, 2.5rem); }
+}
 .capabilities > header { margin-bottom:var(--s4); }
 .cap__label,.cap__tools h4 { font-weight:650; font-size:.875rem; letter-spacing:.05em; color:var(--lavender); }
-.capabilities h3 { margin:.55rem 0 .8rem; font-size:clamp(2rem,3.8vw,4rem); font-weight:550; line-height:var(--lh-title-ko); }
+.capabilities h3 { margin:clamp(1rem,1.4vw,1.25rem) 0 clamp(1.25rem,1.7vw,1.5rem); font-size:clamp(2rem,3.8vw,4rem); font-weight:550; line-height:var(--lh-title-ko); }
 .capabilities header > p:last-child,.cap > p,.cap footer,.cap__tools dd { color:var(--silver); }
 .skills-cards { display:grid; gap:var(--s2); grid-template-columns:repeat(4,minmax(0,1fr)); }
 .cap { display:flex; flex-direction:column; min-width:0; padding:clamp(1rem,1.45vw,1.6rem); border:1px solid var(--line); border-radius:1rem; background:#201d26; }
