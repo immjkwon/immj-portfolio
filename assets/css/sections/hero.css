@@ -30,7 +30,7 @@
 }
 #traits .trait { text-wrap: balance; }
 .trait__role { white-space: nowrap; }
-#traits .trait:last-child { font-size: .875em; line-height: 1.25; margin-top: .22em; }
+#traits .trait:last-child { font-size: .4375em; line-height: 1.25; margin-top: .22em; }
 @media (max-width: 480px) {
   #traits { font-size: clamp(1.625rem, 7vw, 2.125rem); }
 }
