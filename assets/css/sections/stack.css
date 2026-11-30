@@ -118,13 +118,15 @@
 .cap__admin b { color:var(--lavender); font-weight:500; }
 .cap__check small { flex-basis:100%; text-align:center; font-size:.875rem; color:var(--silver); }
 .cap__tools { margin-top:var(--s5); border-top:1px solid var(--line); padding-top:var(--s3); }
-.cap__tools dl { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); margin-top:.8rem; }
-.cap__tools dt { font-size:.875rem; font-weight:600; }
-.cap__tools dd { line-height:1.65; }
+.cap__tools dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s4); margin-top:var(--s3); }
+.cap__tools dt { font-size:.875rem; line-height:1.4; letter-spacing:.04em; font-weight:650; color:var(--lavender); }
+.cap__tools dd { margin:var(--s1) 0 0; line-height:1.65; font-weight:400; }
+.cap__tools dd span { display:inline-block; max-width:100%; overflow-wrap:anywhere; }
 .cap:focus-within { border-color:var(--lavender); }
 .cap :focus-visible { outline:2px solid var(--lavender); outline-offset:2px; }
 @media(hover:hover) { .cap:hover { border-color:#89818f; } }
-@media(max-width:1279px) { .skills-cards,.cap__tools dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:1279px) { .skills-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:1024px) { .cap__tools dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:767px) { .skills-cards,.cap__tools dl { grid-template-columns:1fr; }.cap__category { min-height:auto; } }
 @media(prefers-reduced-motion:no-preference) {
  .cap.is-seen { animation:cap-enter .32s var(--out) backwards; animation-delay:var(--delay,0ms); }
