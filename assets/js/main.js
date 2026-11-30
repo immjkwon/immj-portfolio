@@ -26,6 +26,9 @@ topControl.addEventListener('click',()=>{document.querySelector('.brand').focus(
 
 const contact = document.querySelector('.appeal-section');
 const sculpture = contact.querySelector('.contact__travel');
+const explore = contact.querySelector('.contact__explore');
+const tapLayer = explore.querySelector('.contact__tap');
+let tapMotion;
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
 const tilt = sculpture.querySelector('.contact__tilt');
 let contactFrame = 0, contactVisible = false, pointer = null;
@@ -38,8 +41,9 @@ function renderContact(time) {
   if (measure) {
     const rect = contact.getBoundingClientRect();
     targetProgress = clamp((innerHeight - rect.top) / (innerHeight + rect.height), 0, 1);
-    targetPitch = pointer ? clamp(4 - 8 * (pointer.y - rect.top) / rect.height, -4, 4) : 0;
-    targetYaw = pointer ? clamp(8 * (pointer.x - rect.left) / rect.width - 4, -4, 4) : 0;
+    const hit = pointer && explore.getBoundingClientRect();
+    targetPitch = hit ? clamp(4 - 8 * (pointer.y - hit.top) / hit.height, -4, 4) : 0;
+    targetYaw = hit ? clamp(8 * (pointer.x - hit.left) / hit.width - 4, -4, 4) : 0;
     measure = false;
   }
   const elapsed = previousTime ? Math.min(time - previousTime, 50) : 16;
@@ -49,6 +53,9 @@ function renderContact(time) {
   pitch += (targetPitch - pitch) * blend;
   yaw += (targetYaw - yaw) * blend;
   sculpture.style.transform = `translateY(${4 - 8 * progress}vh) rotate(${12 + 28 * progress}deg) scale(${.95 + .1 * progress})`;
+  // The visible lower rim is about 37% of the image height below its centre.
+  explore.style.setProperty('--rim-y', (50 + 37 * (.95 + .1 * progress)) + '%');
+  explore.style.setProperty('--travel-y', (4 - 8 * progress) + 'vh');
   tilt.style.setProperty('--contact-x', pitch + 'deg');
   tilt.style.setProperty('--contact-y', yaw + 'deg');
   if (Math.abs(progress - targetProgress) > .0001 || Math.abs(targetPitch - pitch) + Math.abs(targetYaw - yaw) > .005) {
@@ -62,6 +69,7 @@ function queueContact() {
   if (!contactFrame) contactFrame = requestAnimationFrame(renderContact);
 }
 function moveContact(e) {
+  if (e.pointerType === 'touch') return;
   pointer = e.type === 'pointerleave' ? null : {x:e.clientX, y:e.clientY};
   queueContact();
 }
@@ -75,14 +83,35 @@ function syncContact() {
   tilt.style.removeProperty('--contact-y');
   sculpture.style.removeProperty('transform');
   const active = contactVisible && !reduce.matches;
+  explore.disabled = reduce.matches;
+  if (!active) {
+    tapMotion?.cancel();
+    explore.style.removeProperty('--rim-y');
+    explore.style.removeProperty('--travel-y');
+  }
+  explore.classList.toggle('is-visible', active);
+  if (active) explore.classList.add('has-entered');
   for (const type of ['pointermove','pointerleave'])
-    contact[active && finePointer.matches ? 'addEventListener' : 'removeEventListener'](type, moveContact);
+    explore[active && finePointer.matches ? 'addEventListener' : 'removeEventListener'](type, moveContact);
   for (const type of ['scroll','resize'])
     window[active ? 'addEventListener' : 'removeEventListener'](type, queueContact, {passive:true});
   if (active) queueContact();
 }
+explore.addEventListener('click', () => {
+  if (explore.disabled || !contactVisible || !tapLayer.animate) return;
+  tapMotion?.cancel();
+  tapMotion = tapLayer.animate([
+    {transform:'none'}, {transform:'rotate(-5deg) scale(1.025)', offset:.46}, {transform:'none'}
+  ], {duration:460, easing:'ease-in-out'});
+});
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => { contactVisible = entry.isIntersecting; syncContact(); }).observe(contact);
-  finePointer.addEventListener('change', syncContact);
-  reduce.addEventListener('change', syncContact);
+  new IntersectionObserver(([entry]) => {
+    contactVisible = entry.isIntersecting;
+    syncContact();
+  }).observe(explore);
+} else {
+  contactVisible = true;
+  syncContact();
 }
+finePointer.addEventListener('change', syncContact);
+reduce.addEventListener('change', syncContact);
