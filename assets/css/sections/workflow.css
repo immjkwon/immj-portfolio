@@ -83,3 +83,14 @@
   line-height: var(--lh-title-ko);
   letter-spacing: var(--ls-title-ko);
 }
+
+.workflow__character-story {
+  max-inline-size: 42rem;
+  font-size: var(--body);
+  line-height: 1.7;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.workflow__character-story p { margin: 0; }
+.workflow__character-story p + p { margin-block-start: 1em; }
