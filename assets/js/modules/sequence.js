@@ -2,6 +2,7 @@ import {follow} from './motion.js';
 export function sequence(reduce){
  const hero=document.querySelector('#hero'),origin=hero.querySelector('.hero__origin'),stats=origin.firstElementChild,section=document.querySelector('.sequence'),pin=section.firstElementChild,slots=[...pin.querySelectorAll('.sequence__slot,.sequence__card')];
  const greetings=[...hero.querySelectorAll('.intro-line')],fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const mobileHero=matchMedia('(max-width:767px)');
  const separateHeading=matchMedia('(max-width:1024px)');
  const heading=pin.querySelector('.sequence__type');
  const shortScreen=matchMedia("(max-height: 580px)");
@@ -16,7 +17,8 @@ export function sequence(reduce){
   const headingBottom=mobileLayout ? heading.getBoundingClientRect().bottom : 0;
   const widths=slots.map(slot=>slot.offsetWidth);
   const elapsed=previousTime ? now-previousTime : 16;
-  const target=1-rect.top/box.height;
+  const entryDistance=mobileHero.matches && rect.top>0 ? Math.min(box.height,rect.top+window.scrollY) : box.height;
+  const target=1-rect.top/Math.max(1,entryDistance);
   travel=follow(travel,target,elapsed,.0001);
   tiltX=follow(tiltX,rx,elapsed,.005);
   tiltY=follow(tiltY,ry,elapsed,.005);
@@ -31,12 +33,15 @@ export function sequence(reduce){
    const a=i*2*Math.PI/slots.length-angle,z=Math.cos(a),k=.7+.3*z,x=Math.min(box.width*.34,(box.width-widths[i]*.68)/2)*Math.sin(a),rot=-Math.sin(a)*70;
    const opacity=clamp((z+.65)*1.8);
    if(i){slot.style.transform='translate(-50%,-50%) translateX('+x+'px) scale('+k+') perspective(900px) rotateY('+rot+'deg)';slot.style.opacity=opacity;slot.style.zIndex=Math.round(10+7*z);return}
-   const cardCenterY=mobileLayout ? slotCenter-(slots[1].offsetHeight-source.height*widths[0]/source.width)*k/2 : slotCenter;
-   const dx=(box.left+box.width*.5+x-source.left-source.width*.5)*ease,dy=(cardCenterY-source.top-source.height*.5)*ease;
+   const targetHeight=mobileHero.matches ? slots[0].offsetHeight*source.width/widths[0] : source.height;
+   const cardHeight=source.height+(targetHeight-source.height)*ease;
+   if (mobileHero.matches) stats.style.setProperty('--moving-card-height',cardHeight+'px');
+   const cardCenterY=mobileLayout ? slotCenter-(slots[1].offsetHeight-targetHeight*widths[0]/source.width)*k/2 : slotCenter;
+   const dx=(box.left+box.width*.5+x-source.left-source.width*.5)*ease,dy=(cardCenterY-source.top-source.height*.5)*ease-(cardHeight-source.height)/2;
    if (mobileLayout) {
     // Reveal the heading once the incoming hero card clears its text.
     const scale=1+(widths[i]/source.width*k-1)*ease;
-    const top=source.top+dy+source.height*(1-scale)/2;
+    const top=source.top+dy+cardHeight*(1-scale)/2;
     heading.style.setProperty('--heading-opacity',clamp((top-headingBottom)/16));
    }
    stats.style.transform='translate('+dx+'px,'+dy+'px) scale('+(1+(widths[i]/source.width*k-1)*ease)+') perspective(900px) rotateX('+(tiltX*(1-ease))+'deg) rotateY('+(rot*ease+tiltY*(1-ease))+'deg)';
@@ -62,7 +67,6 @@ export function sequence(reduce){
  }
  const greetingBox = hero.querySelector('.intro-wrap');
  const headline = hero.querySelector('#traits');
- const mobileHero = matchMedia('(max-width:767px)');
  const header = document.querySelector('.site-header');
  const ending = document.createRange();
  ending.selectNodeContents(headline.querySelector('.trait:last-child strong'));

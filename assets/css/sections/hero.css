@@ -75,8 +75,12 @@
   #traits { font-size:clamp(26px, 7vw, 32px); line-height:1.25; }
   #traits .trait:last-child { font-size:16px; }
   .intro-line { font-size:clamp(14px, 4vw, 16px); line-height:1.65; }
-  .hero__origin { width:100%; max-width:320px; min-width:0; }
-  .hero-stats { padding:clamp(20px, 5.5vw, 24px); }
+  .hero__origin {
+    width:100%; max-width:320px; min-width:0;
+    aspect-ratio:5/4; min-height:240px; position:relative;
+  }
+  .hero-stats { position:absolute; inset:0; height:100%; aspect-ratio:auto; padding:24px; row-gap:24px; }
+  .is-cinematic .hero-stats { height:var(--moving-card-height,100%); }
 }
 @media (min-width:1025px) {
   .hero .traits { position:relative; top:1rem; margin-block-end:1.5rem; }
