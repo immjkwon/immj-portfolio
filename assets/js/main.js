@@ -1,12 +1,12 @@
 import {navTheme} from './modules/nav-theme.js';
 import {counters} from './modules/counter.js';
-import {reveal} from './modules/reveal.js';
+import {reveal, workflowCases} from './modules/reveal.js';
 import {marquee} from './modules/marquee.js';
 import {lightbox} from './modules/lightbox.js';
 import {hscroll} from './modules/hscroll.js';
 import {sequence} from './modules/sequence.js';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
-navTheme();counters(reduce);reveal(reduce);marquee();lightbox();hscroll(reduce);sequence(reduce);
+navTheme();counters(reduce);reveal(reduce);workflowCases();marquee();lightbox();hscroll(reduce);sequence(reduce);
 const tabs=[...document.querySelectorAll('.impact-tab')],panels=[...document.querySelectorAll('.impact-panel')],bill=document.querySelector('.impact__bill');
 function activate(index,focus=false){
  tabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;tab.classList.toggle('is-active',active);tab.classList.toggle('is-right',i===(index+1)%3);panels[i].hidden=!active});

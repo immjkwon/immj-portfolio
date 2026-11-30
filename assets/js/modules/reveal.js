@@ -29,3 +29,49 @@ export function reveal(reduce){
  }
 
 }
+
+export function workflowCases() {
+  const workflow = document.querySelector('#workflow');
+  const comparison = workflow.querySelector('.workflow__compare');
+  const frames = comparison.querySelectorAll('[data-view]');
+  function showSelected() {
+    const selection = comparison.querySelector('input:checked').value;
+    frames.forEach(frame => { frame.hidden = frame.dataset.view !== selection; });
+  }
+  comparison.addEventListener('change', showSelected);
+  showSelected();
+  const map = workflow.querySelector('.workflow__map');
+  const scenes = [...map.querySelectorAll('.workflow__scene')];
+  const paths = map.querySelectorAll('.workflow__journey-lines path');
+  function connectScenes() {
+    if (!matchMedia('(min-width:768px)').matches) return;
+    const origin = map.getBoundingClientRect();
+    const boxes = scenes.map(scene => scene.getBoundingClientRect());
+    paths.forEach((path, i) => {
+      const from = boxes[i], to = boxes[i + 1];
+      const y = to.top - origin.top + 46;
+      let d;
+      if (from.left < to.left) {
+        const x = from.right - origin.left;
+        d = `M ${x} ${from.top - origin.top + 46} h ${(to.left - from.right) / 2} V ${y} H ${to.left - origin.left - 3}`;
+      } else {
+        const gutter = (from.left + to.right) / 2 - origin.left;
+        d = `M ${from.left - origin.left} ${from.bottom - origin.top - 30} H ${gutter} V ${y} H ${to.right - origin.left + 3}`;
+      }
+      path.setAttribute('d', d);
+    });
+  }
+  if ('ResizeObserver' in window) {
+    const resize = new ResizeObserver(connectScenes);
+    [map, ...scenes].forEach(item => resize.observe(item));
+  } else connectScenes();
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('workflow__entered');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+  workflow.querySelectorAll('[data-workflow-group]').forEach(item => observer.observe(item));
+}
