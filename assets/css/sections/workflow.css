@@ -1,0 +1,85 @@
+.workflow__story{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:start}.workflow__story header{position:sticky;top:var(--nav)}.workflow-sub,.workflow-gallery-note{margin:var(--s3) 0;color:var(--muted);max-width:42em}.workflow-em{color:var(--accent)}.workflow-card{position:sticky;top:calc(var(--nav) + var(--i,0)*1rem);min-height:clamp(16rem,34vh,24rem);border:1px solid var(--line);border-radius:var(--round);padding:var(--s4);margin-bottom:var(--s4);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:end}.workflow-card:nth-child(2){--i:1}.workflow-card:nth-child(3){--i:2}.workflow-card:nth-child(4){--i:3}.workflow-card--featured{background:#e8dcf8;border-color:var(--accent)}.workflow-card-icon svg{width:2rem;margin:var(--s2) 0}.workflow-card-num,.workflow-card-tag{color:var(--accent);font-weight:650}.workflow-card-tag{position:absolute;right:var(--s3);top:var(--s3)}.workflow-gallery{margin-top:var(--section)}.workflow-gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}.workflow-gallery-item{position:relative;overflow:clip;border-radius:1rem;background:#251c33;color:white;transform:rotate(-1deg);transition:transform var(--short)}.workflow-gallery-item:nth-child(even){transform:rotate(1deg)}.workflow-gallery-visual{aspect-ratio:100/115}.workflow-gallery-visual svg{width:100%;height:100%}.workflow-gallery-item figcaption{padding:var(--s2)}.workflow-gallery-use{display:block;font-size:var(--caption);color:var(--lavender)}.workflow-gallery-hit{position:absolute;inset:0;width:100%;height:100%;border:0}.workflow-gallery-item:focus-within{outline:3px solid var(--focus);transform:translateY(-.5rem)}
+.workflow-visual-modal{width:min(56rem,94vw);padding:var(--s3)}.workflow-visual-modal__dialog{position:relative}.workflow-visual-modal__image-wrap img{width:100%;max-height:48svh;object-fit:contain}.workflow-visual-modal__close{display:block;margin-left:auto;font-size:1.3rem}.workflow-visual-modal__content>*{margin-top:var(--s1)}.workflow-visual-modal__content button+button{margin-left:var(--s1)}
+@media(hover:hover) and (pointer:fine){.workflow-gallery-item:hover{transform:translateY(-.5rem)}}@media(max-width:1024px){.workflow__story{display:block}.workflow__story header,.workflow-card{position:static}.workflow-gallery-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1025px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.workflow-card:not(:last-child){animation:sheet-depth linear both;animation-timeline:view();animation-range:exit 20% exit 90%}@keyframes sheet-depth{to{transform:scale(.96);opacity:.7}}}}
+
+/* Keep the original 1545×1018 lightbox box despite integer raster rounding. */
+#workflowModalImage[src$="ai-visual-04.webp"]{aspect-ratio:1545/1018}
+
+.workflow-card__evidence {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+  margin-top: .75rem;
+  font-size: .875rem;
+  color: #413646;
+}
+.workflow__case {
+  margin-block-start: var(--section);
+  padding-block: var(--s4);
+  border-block-start: 1px solid var(--line);
+}
+.workflow__case h3, .workflow__lead {
+  max-width: 38em;
+  font-size: var(--h3);
+  line-height: 1.4;
+  font-weight: 650;
+}
+.workflow__tag, .workflow__specs li {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  padding: .25rem .8rem;
+  font-size: .875rem;
+}
+.workflow__tag { margin-bottom: var(--s2); }
+.workflow__outcomes, .workflow__pipeline, .workflow__specs {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s2);
+}
+.workflow__outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workflow__outcomes li, .workflow__pipeline li {
+  padding-block: .75rem;
+  border-block-start: 2px solid var(--accent);
+}
+.workflow__pipeline {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .5rem;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.workflow__specs { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 767px) {
+  .workflow__outcomes, .workflow__pipeline { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow__case.is-revealed { animation-duration: 300ms; }
+}
+.workflow__proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.workflow__proofs button {
+  display: grid;
+  align-items: center;
+  padding: 0;
+  border-radius: .75rem;
+  background: white;
+  cursor: zoom-in;
+}
+.workflow__proofs img { width: 100%; border-radius: inherit; }
+@media (max-width: 767px) { .workflow__proofs { grid-template-columns: 1fr; } }
+.workflow-card-title,.workflow__case h3{line-height:var(--lh-title-ko);letter-spacing:var(--ls-title-ko)}
+.workflow__case .workflow__lead{letter-spacing:var(--ls-title-ko)}
+.workflow-sub{max-width:40em;max-inline-size:min(40em,30ic)}
+.workflow-card__evidence,.workflow__outcomes{line-height:1.6;letter-spacing:-.025em}
+@media(min-width:1025px){.workflow-sub br{display:none}}
+.workflow-gallery-title {
+  line-height: var(--lh-title-ko);
+  letter-spacing: var(--ls-title-ko);
+}

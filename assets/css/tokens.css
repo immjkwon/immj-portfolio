@@ -1,0 +1,7 @@
+/* 추정: Synapse 캡처의 명도·공간·속도. 검정/흰색 테마는 section의 토큰만 교체한다.
+   WCAG 상대휘도 조합: #17131d/#f5f3f8 >15:1, #58515f/#f5f3f8 >6:1,
+   #f8f5ff/#111016 >17:1, #cbc3d4/#111016 >10:1, #f9f6ff/#571aba >7:1. */
+:root{--paper:#f5f3f8;--ink:#17131d;--sub:#58515f;--night:#111016;--white:#f9f6ff;--silver:#cbc3d4;--violet:#571aba;--deep:#250745;--halo:#764384;--lavender:#dbc1ff;--accent:#643cb0;--line:#82758b66;--focus:#9c72f5;--surface:var(--paper);--text:var(--ink);--muted:var(--sub);--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2rem;--s5:2.5rem;--s8:4rem;--gutter:clamp(1.25rem,5.5vw,6rem);--section:clamp(4rem,8vw,9rem);--display:clamp(2.5rem,8vw,10rem);--h1:clamp(2.5rem,4.9vw,6rem);--h2:clamp(2rem,4.7vw,5.2rem);--h3:clamp(1.25rem,2vw,2rem);--body:1rem;--caption:.82rem;--round:1.5rem;--pill:999px;--shadow:0 1.4rem 4rem -1.4rem #29163769;--short:250ms;--long:600ms;--out:cubic-bezier(.16,.8,.25,1);--in:cubic-bezier(.55,0,.9,.5);--nav:4.5rem;--z-object:3;--z-nav:30;--z-modal:60;--stage:100vh}
+@supports(height:100svh){:root{--stage:100svh}}
+[data-theme=dark],[data-theme=gradient]{--surface:var(--night);--text:var(--white);--muted:var(--silver)}
+:root{--lh-title-ko:1.27;--ls-title-ko:-.035em;--card-title:1.25rem;--feature-title:clamp(1.25rem,2.05vw,2rem)}

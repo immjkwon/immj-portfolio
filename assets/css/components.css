@@ -1,0 +1,15 @@
+.page_main .hero,.page_main .appeal-section{--surface:var(--deep);margin:var(--s1);border-radius:var(--round);background:radial-gradient(ellipse at 25% -20%,var(--violet),transparent 60%),radial-gradient(ellipse at 44% 126%,var(--halo),transparent 45%),var(--deep)}
+@keyframes enter{from{opacity:0;transform:translateY(1.2rem)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.is-revealed{animation:enter var(--long) var(--out) both}}
+.to-top{display:none}.page_main :is(.scroll-down,.contact__actions a,.projects-more-btn){display:inline-flex;gap:var(--s1);align-items:center;min-height:44px;border-radius:var(--pill);padding:var(--s1) var(--s3);background:var(--white);color:var(--ink);font-weight:650}.contact__actions button,.workflow-visual-modal__content button{min-height:44px}
+.to-top.is-available{display:grid;place-items:center;position:fixed;right:var(--s2);bottom:max(var(--s2),env(safe-area-inset-bottom));z-index:4;min-width:44px;min-height:44px;padding:var(--s1);color:var(--ink);background:var(--paper)}
+
+@media (prefers-reduced-motion: no-preference) {
+  .impact-panel:not([hidden]), dialog[open] {
+    animation: surface-arrive 240ms var(--out) both;
+  }
+  @keyframes surface-arrive {
+    from { opacity: 0; transform: translateY(.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
