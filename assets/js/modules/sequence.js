@@ -47,13 +47,39 @@ export function sequence(reduce){
   phrase.className = 'intro-line__phrase';
   phrase.append(...row.childNodes);
   row.append(phrase);
-  // The viewport is at most 32rem wide, and each phrase occupies at least 16rem.
-  for (let copy = 0; copy < 2; copy++) {
-   const repeat = phrase.cloneNode(true);
-   repeat.setAttribute('aria-hidden', 'true');
-   row.append(repeat);
+ }
+ const greetingBox = hero.querySelector('.intro-wrap');
+ const headline = hero.querySelector('#traits');
+ const ending = document.createRange();
+ ending.selectNodeContents(headline.querySelector('.trait:last-child strong'));
+
+ function sizeGreetings() {
+  const lines = ending.getClientRects();
+  if (!lines.length) return;
+  const width = lines[lines.length - 1].right - headline.getBoundingClientRect().left;
+  greetingBox.style.setProperty('--greeting-width', width + 'px');
+  for (const row of greetings) {
+   const phrase = row.firstElementChild;
+   const stride = phrase.getBoundingClientRect().width;
+   if (!stride) continue;
+   row.style.setProperty('--phrase-width', stride + 'px');
+   const count = reduce.matches ? 1 : 1 + Math.ceil(width / stride);
+   while (row.children.length > count) row.lastElementChild.remove();
+   while (row.children.length < count) {
+    const repeat = phrase.cloneNode(true);
+    repeat.setAttribute('aria-hidden', 'true');
+    row.append(repeat);
+   }
   }
  }
+ if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(sizeGreetings);
+  observer.observe(headline);
+  for (const row of greetings) observer.observe(row.firstElementChild);
+ } else window.addEventListener('resize', sizeGreetings);
+ document.fonts.ready.then(sizeGreetings);
+ reduce.addEventListener('change', sizeGreetings);
+ sizeGreetings();
  if('IntersectionObserver' in window){
   new IntersectionObserver(([entry])=>stats.classList.toggle('hero-stats--live',entry.isIntersecting)).observe(stats);
  }else stats.classList.add('hero-stats--live');
